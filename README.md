@@ -12,6 +12,7 @@ Starting point for a reusable TypeScript package published to npm. It follows [d
 | `.changeset/` | Changesets config. Formatting is off: Biome excludes Markdown and would fail the version step. |
 | `.github/workflows/ci.yml` | Runs `pnpm check` on every PR and push to `main`. |
 | `.github/workflows/release.yml` | Keeps a "Version Packages" PR open; publishes to npm when it merges. |
+| `.github/dependabot.yml` | Weekly grouped dependency PRs with a 7-day cooldown. |
 | `docs/standards/packages.md` | The rules every package follows. |
 | `docs/first-release.md` | The one-time steps before CI can publish. |
 

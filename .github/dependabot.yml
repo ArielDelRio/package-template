@@ -1,0 +1,23 @@
+# Weekly dependency PRs, grouped so each week brings at most a few. CI (pnpm check) validates every one.
+version: 2
+updates:
+  - package-ecosystem: npm
+    # examples/node pins the versions the package is tested against; update both together.
+    directories: [ "/", "/examples/node" ]
+    schedule:
+      interval: weekly
+    # Skip versions published less than a week ago: most compromised releases are pulled within days.
+    cooldown:
+      default-days: 7
+    groups:
+      tooling:
+        dependency-type: development
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      actions:
+        patterns: [ "*" ]

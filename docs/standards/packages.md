@@ -52,6 +52,8 @@ Every package exposes the same scripts, so any repo is operated the same way:
 
 SemVer applies to the `exports` surface: removing or changing an export is a major; widening a peer range is a minor; narrowing it is a major.
 
+The package repo itself runs Dependabot (`.github/dependabot.yml`): weekly grouped PRs with a 7-day cooldown, validated by CI, plus Dependabot security alerts and security updates turned on in the repo settings.
+
 Consumers pin a version range and update through Renovate or Dependabot PRs. Patch releases of our packages are auto-merged when the consumer's CI passes, so security fixes spread without manual work.
 
 ## Distribution

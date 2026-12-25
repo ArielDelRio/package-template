@@ -17,6 +17,13 @@ CI publishes every release after the first. These steps happen once per package.
     -f default_workflow_permissions=read -F can_approve_pull_request_reviews=true
   ```
 
+- Settings → Advanced Security → turn on Dependabot alerts and Dependabot security updates. `.github/dependabot.yml` is copied from the template, but these settings are not.
+
+  ```sh
+  gh api -X PUT repos/<owner>/<repo>/vulnerability-alerts
+  gh api -X PUT repos/<owner>/<repo>/automated-security-fixes
+  ```
+
 - Keep the repo public if you want npm provenance: npm does not generate it for packages published from private repos.
 
 ## 3. Publish the first version by hand
