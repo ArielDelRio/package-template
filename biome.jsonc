@@ -1,0 +1,49 @@
+{
+  "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
+  "extends": ["ultracite/biome/core", "ultracite/biome/vitest"],
+  "files": {
+    "includes": ["!**/.agents", "!**/.claude", "!**/*.md", "!**/dist"]
+  },
+  "linter": {
+    "rules": {
+      "style": {
+        "useConsistentTypeDefinitions": {
+          "level": "error",
+          "options": { "style": "type" }
+        }
+      }
+    }
+  },
+  "overrides": [
+    {
+      // docs/standards/packages.md: the package core depends on no web framework and no runtime-specific API.
+      // A package that is Node-only by nature (a CLI, a build tool) removes "node:*" from the list.
+      "includes": ["packages/*/src/**"],
+      "linter": {
+        "rules": {
+          "style": {
+            "noRestrictedImports": {
+              "level": "error",
+              "options": {
+                "patterns": [
+                  {
+                    "group": [
+                      "hono",
+                      "hono/*",
+                      "express",
+                      "fastify",
+                      "next",
+                      "next/*",
+                      "node:*"
+                    ],
+                    "message": "The core stays framework- and runtime-agnostic. Use web standards, and put framework integrations in their own subpath export."
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

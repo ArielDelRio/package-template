@@ -1,0 +1,3 @@
+# Its own workspace, outside the repo's, so it installs the packed tarball like a real consumer.
+# No lockfile: the tarball changes on every build, and its integrity would dirty the lockfile.
+lockfile: false

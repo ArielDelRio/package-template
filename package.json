@@ -1,0 +1,25 @@
+{
+  "name": "package-template",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "pnpm -r build",
+    "changeset": "changeset",
+    "check": "pnpm lint && pnpm typecheck && pnpm test && pnpm build && pnpm test:example",
+    "dev": "pnpm -r dev",
+    "lint": "biome check .",
+    "release": "pnpm build && changeset publish",
+    "test": "pnpm -r test",
+    "test:example": "sh scripts/test-example.sh",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@biomejs/biome": "^2.6.12",
+    "@changesets/cli": "^3.2.0",
+    "ultracite": "^8.4.1"
+  },
+  "packageManager": "pnpm@11.29.1",
+  "engines": {
+    "node": ">=22.18"
+  }
+}
