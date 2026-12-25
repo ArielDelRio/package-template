@@ -9,6 +9,11 @@ updates:
     # Skip versions published less than a week ago: most compromised releases are pulled within days.
     cooldown:
       default-days: 7
+    ignore:
+      # Node types follow the Node major the package targets (engines.node, the CI runner), not the newest
+      # release, or tsc accepts APIs that don't exist at runtime. Bump the major by hand with the target.
+      - dependency-name: "@types/node"
+        update-types: [ "version-update:semver-major" ]
     groups:
       tooling:
         dependency-type: development
