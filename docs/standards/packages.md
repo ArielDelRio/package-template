@@ -2,7 +2,7 @@
 
 ## Scope and authority
 
-Apply this standard when creating, changing, building, releasing or publishing a reusable package. It defines how packages are built, checked, versioned and distributed so any of them can be consumed by any app the same way. How code inside a package is designed belongs to [Software design philosophy](software-design-philosophy.md) and [Modules](modules.md).
+Apply this standard when creating, changing, building, releasing or publishing a reusable package. It defines how packages are built, checked, versioned and distributed so any of them can be consumed by any app the same way. How code inside a package is designed belongs to [Software design philosophy](software-design-philosophy.md).
 
 ## Toolchain
 
@@ -29,8 +29,8 @@ Every package exposes the same scripts, so any repo is operated the same way:
 | `pnpm build` | Builds `dist/` with tsdown. |
 | `pnpm typecheck` | `tsc --noEmit`. |
 | `pnpm test` | Runs the Vitest suite. |
-| `pnpm check` | Everything CI runs: typecheck, lint, tests, build, publint and attw. |
-| `pnpm pack` | Produces the tarball consumers will receive. |
+| `pnpm check` | Everything CI runs: lint, typecheck, tests, build (with publint and attw) and `test:example`. |
+| `pnpm pack` | Run from the package folder: produces the tarball consumers will receive. |
 | `pnpm test:example` | Installs that tarball in the consumer under `examples/` and runs its tests. |
 | `pnpm changeset` | Declares what changed and how the version must move. |
 
