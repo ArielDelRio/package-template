@@ -1,6 +1,6 @@
 # First release
 
-CI publishes every release after the first. These steps happen once per package. They follow what worked for `@arieldrio/auth`.
+CI publishes every release after the first. These steps happen once per package.
 
 ## 1. npm account
 
@@ -54,4 +54,4 @@ Merge a real patch with a changeset (a missing `LICENSE`, a docs fix), then merg
 
 - The npm registry caches a 404 for a package name looked up before it existed. Right after the first publish, `npm view` can fail for minutes while the tarball URL already answers 200.
 - Changesets 3 formats the changelog with the detected formatter; with Biome, which excludes Markdown, the version step fails. `.changeset/config.json` sets `"format": false`.
-- tsdown names a CLI after the package (`@scope/auth` becomes `auth`) and writes `./dist/...`, which npm rewrites on publish. Set `bin` by hand; see `tsdown.config.ts`.
+- tsdown names a CLI after the package (`@scope/auth` becomes `auth`) and writes `./dist/...`, which npm rewrites on publish. Set `bin` by hand, without the leading `./`; see `tsdown.config.ts`.
