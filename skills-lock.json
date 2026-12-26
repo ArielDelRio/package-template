@@ -1,0 +1,26 @@
+{
+  "skills": {
+    "software-design-philosophy": {
+      "commit": "5702729f134fbaeb290d59ef438f561826affcb1",
+      "computedHash": "d76251dee4849dc5154a8bc94951a61b3610190af91d543425bb49628f2c5ed5",
+      "skillPath": "software-design-philosophy/SKILL.md",
+      "source": "wondelai/skills",
+      "sourceType": "github"
+    },
+    "ultracite": {
+      "commit": "441da41523437539d36cdeab2f5d678e2c88bf66",
+      "computedHash": "73849d6ea4c3b4d79d409b4a7a4240e23d0e3127dec2bdbeae9862ebf52fd93e",
+      "skillPath": "skills/ultracite/SKILL.md",
+      "source": "haydenbleasel/ultracite",
+      "sourceType": "github"
+    },
+    "vitest": {
+      "commit": "33347c73b1227a4e15ee653fc4d617ac2e820b86",
+      "computedHash": "bd95e41d66d76da9008893c9bc48c30f0a68f352cd2b00017767f5e4c129501d",
+      "skillPath": "skills/vitest/SKILL.md",
+      "source": "antfu/skills",
+      "sourceType": "github"
+    }
+  },
+  "version": 2
+}
