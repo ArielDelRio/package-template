@@ -1,6 +1,6 @@
 # @arieldrio/example
 
-Replace with one paragraph: what the package does, for whom and why. Follow [docs/standards/documentation.md](../../docs/standards/documentation.md).
+Replace with one sentence: what the package is and for whom. Follow [docs/standards/documentation.md](../../docs/standards/documentation.md).
 
 | | |
 | --- | --- |
