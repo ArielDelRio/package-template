@@ -41,7 +41,7 @@ Every package exposes the same scripts, so any repo is operated the same way:
 - **Frameworks are peers.** React, Better Auth and any library the consumer also configures go in `peerDependencies` with a tested range, so the consumer controls the version and receives its security advisories. `dependencies` hold only what is private to the package.
 - **Agnostic core, adapters in subpaths.** The main entry depends on no web framework and no database; it uses web standards (`Request`, `Response`). Integrations with a specific framework go in their own subpath export (for example `./hono`) with that framework as an optional peer. A package never creates or owns a database: it declares the schema it needs and the consumer migrates.
 - **Test what ships.** CI installs the `pnpm pack` tarball into a consumer under `examples/`, which is its own pnpm workspace without a lockfile so it resolves like a fresh install, and runs that consumer's tests. Passing tests on the source alone is not enough.
-- **Document the lifecycle.** The README covers install, configure, use and update, with a working example and the common errors.
+- **Document the interface.** Follow [Documentation](documentation.md): a README with install, quickstart, the interface and update; a reference entry for every export and command; `docs/` shipped in the tarball.
 - **Earn every export.** Code enters a package when at least two apps use it. Until then it lives in the app.
 
 ## Releases
@@ -69,7 +69,7 @@ A package that must stay private publishes to GitHub Packages instead. Then ever
 - The packed tarball installs in `examples/` and that consumer's tests pass.
 - Every framework the consumer also uses is a peer, not a dependency.
 - A PR that changes the `exports` surface includes a changeset with the right bump.
-- The README covers install, configure, use and update.
+- The docs pass the verification of [Documentation](documentation.md).
 
 ## Adoption in this repo
 

@@ -1,6 +1,11 @@
 # @arieldrio/example
 
-Replace with one paragraph: what the package does and who it is for.
+Replace with one sentence: what the package is and for whom. Follow [docs/standards/documentation.md](../../docs/standards/documentation.md).
+
+| | |
+| --- | --- |
+| **Does** | Turns any text into a URL slug |
+| **Runs on** | Any JavaScript runtime; no dependencies |
 
 ## Install
 
@@ -8,26 +13,29 @@ Replace with one paragraph: what the package does and who it is for.
 pnpm add @arieldrio/example
 ```
 
-List any peers here, with their ranges and why each is a peer.
+npm and other package managers work too. Node `>=22.18`. List any peers here, with their ranges.
 
-## Use
+## Quickstart
 
-```ts
-import { slugify } from "@arieldrio/example";
+1. Install the package (above).
+2. Make a slug:
 
-slugify("Hello World"); // "hello-world"
-```
+   ```ts
+   import { slugify } from "@arieldrio/example";
 
-## Configure
+   slugify("Hello World"); // "hello-world"
+   ```
 
-Options, environment variables, and what the defaults do.
+## Interface
+
+| Entry | Exports | Reference |
+| --- | --- | --- |
+| `@arieldrio/example` | `slugify()` | [index.md](docs/reference/index.md) |
+
+## Guides
+
+- [Slugify user input](docs/guides/slugify-user-input.md): build URLs from titles typed by users.
 
 ## Update
 
-Versions follow SemVer on the package's exports. While the version is `0.x`, a minor release may break: read the changelog before you upgrade.
-
-## Common errors
-
-| Symptom | Cause |
-| --- | --- |
-| | |
+Versions follow SemVer on the package's exports. While the version is `0.x`, a minor release may break: read the [changelog](CHANGELOG.md) before you upgrade.

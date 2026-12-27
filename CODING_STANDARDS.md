@@ -10,6 +10,7 @@ These documents define this repository's engineering conventions. Consult the ap
 | [Software design philosophy](docs/standards/software-design-philosophy.md) | Designing or changing functions, classes, module interfaces, error handling, or design comments; refactoring or reviewing code for complexity. |
 | [Testing](docs/standards/testing.md) | Deciding which tests a change or project needs, proposing end-to-end tests, judging whether a suite checks behavior, or adding a specialized test type. |
 | [Packages](docs/standards/packages.md) | Changing the package, its dependencies, its exports, or how it is built, versioned, released or published. |
+| [Documentation](docs/standards/documentation.md) | Writing or changing a README, guide or reference page, or changing what a user of the package must know: exports, options, commands, errors. |
 
 ## Rules
 
