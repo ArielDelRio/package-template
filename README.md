@@ -31,10 +31,11 @@ Then make it yours:
 1. Rename `packages/example` to the package's folder, and set `PACKAGE` in `scripts/test-example.sh` to it.
 2. In its `package.json`, set `name` (`@<npm-user-or-org>/<name>`), `description` and `repository` (`url` and `directory`, the new folder). The scope must be your npm user or an npm organization you own. Keep `"private": true` until the first release: it stops the release workflow from publishing the placeholder.
 3. In `examples/node/package.json`, rename the `@arieldrio/example` dependency to the new name, keeping `file:./package.tgz`.
-4. Replace `src/`, `tests/` and `examples/node/tests/` with the real code, and the package `README.md` and `docs/` with real docs, following [docs/standards/documentation.md](docs/standards/documentation.md).
-5. Set the root `package.json` `name`, and the copyright holder in both `LICENSE` files if needed.
-6. Rewrite this README for the new repo: what the package is, a link to the package README, and the commands. Drop the template sections.
-7. `pnpm check`, then follow [docs/first-release.md](docs/first-release.md).
+4. If the package has peers, ban them in `examples/` in `biome.jsonc` (see "Consumers import only the package" in [docs/standards/packages.md](docs/standards/packages.md)).
+5. Replace `src/`, `tests/` and `examples/node/tests/` with the real code, and the package `README.md` and `docs/` with real docs, following [docs/standards/documentation.md](docs/standards/documentation.md).
+6. Set the root `package.json` `name`, and the copyright holder in both `LICENSE` files if needed.
+7. Rewrite this README for the new repo: what the package is, a link to the package README, and the commands. Drop the template sections.
+8. `pnpm check`, then follow [docs/first-release.md](docs/first-release.md).
 
 ## Commands
 
