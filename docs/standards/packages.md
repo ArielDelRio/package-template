@@ -38,8 +38,8 @@ Every package exposes the same scripts, so any repo is operated the same way:
 
 - **Explicit exports.** `package.json` lists every public entry under `exports`, `types` first and `default` last; anything not exported is private. Set `"type": "module"`.
 - **ESM by default.** Ship CommonJS only when a named consumer needs it.
-- **Frameworks are peers.** React, Better Auth and any library the consumer also configures go in `peerDependencies` with a tested range, so the consumer controls the version and receives its security advisories. `dependencies` hold only what is private to the package.
-- **Consumers import only the package.** When a package wraps a library (an SDK, Better Auth), apps import only the package's entries, never the wrapped library, even when it is a peer they install. The package re-exports, type-only where it can, what apps need from it. The consumer under `examples/` bans those peers with Biome's `noRestrictedImports`, so it fails lint if it imports one:
+- **Frameworks are peers.** React, Better Auth and any library the consumer also imports or configures go in `peerDependencies` with a tested range, so the consumer controls the version and receives its security advisories. `dependencies` hold what is private to the package, including a wrapped library the consumer never imports or configures.
+- **Consumers import only the package.** When a package wraps a library (an SDK, Better Auth), apps import only the package's entries, never the wrapped library, whether it is a peer they install or a dependency of the package. The package re-exports, type-only where it can, what apps need from it. The consumer under `examples/` bans that library with Biome's `noRestrictedImports`, so it fails lint if it imports it:
 
   ```jsonc
   // biome.jsonc, under "overrides"
@@ -51,7 +51,7 @@ Every package exposes the same scripts, so any repo is operated the same way:
   }
   ```
 
-- **Agnostic core, adapters in subpaths.** The main entry depends on no web framework and no database; it uses web standards (`Request`, `Response`). Integrations with a specific framework go in their own subpath export (for example `./hono`) with that framework as an optional peer. A package never creates or owns a database: it declares the schema it needs and the consumer migrates.
+- **Agnostic core, adapters in subpaths.** The main entry depends on no web framework and no database; it uses web standards (`Request`, `Response`). Integrations with a specific framework go in their own subpath export (for example `./hono`) with that framework as an optional peer. An adapter library the consumer never imports or configures (a request converter, not the framework itself) is a dependency, like any wrapped library. A package never creates or owns a database: it declares the schema it needs and the consumer migrates.
 - **Test what ships.** CI installs the `pnpm pack` tarball into a consumer under `examples/`, which is its own pnpm workspace without a lockfile so it resolves like a fresh install, and runs that consumer's tests. Passing tests on the source alone is not enough.
 - **Document the interface.** Follow [Documentation](documentation.md): a README with install, quickstart, the interface and update; a reference entry for every export and command; `docs/` shipped in the tarball.
 - **Earn every export.** Code enters a package when at least two apps use it. Until then it lives in the app.
@@ -79,11 +79,11 @@ A package that must stay private publishes to GitHub Packages instead. Then ever
 - `pnpm check` passes and CI runs it on every PR.
 - `publint` and `attw --pack` report no errors.
 - The packed tarball installs in `examples/` and that consumer's tests pass.
-- Every framework the consumer also uses is a peer, not a dependency.
-- The consumer under `examples/` imports nothing from the package's peers, and Biome's `noRestrictedImports` there enforces it.
+- Every framework the consumer also imports or configures is a peer, not a dependency.
+- The consumer under `examples/` imports nothing from the libraries the package wraps, and Biome's `noRestrictedImports` there enforces it.
 - A PR that changes the `exports` surface includes a changeset with the right bump.
 - The docs pass the verification of [Documentation](documentation.md).
 
 ## Adoption in this repo
 
-This template implements the standard. `pnpm check` runs lint, typecheck, tests, the build (with publint and attw) and `test:example`, which installs the packed tarball in `examples/node`. `.github/workflows/ci.yml` runs it on every PR and push to `main`; `.github/workflows/release.yml` keeps a "Version Packages" PR open while changesets are pending and publishes with npm trusted publishing when it merges. The sample package has no peers, so `biome.jsonc` has no restricted imports for `examples/` yet; a package with peers adds them. The first release needs manual steps: see [first-release.md](../first-release.md).
+This template implements the standard. `pnpm check` runs lint, typecheck, tests, the build (with publint and attw) and `test:example`, which installs the packed tarball in `examples/node`. `.github/workflows/ci.yml` runs it on every PR and push to `main`; `.github/workflows/release.yml` keeps a "Version Packages" PR open while changesets are pending and publishes with npm trusted publishing when it merges. The sample package wraps no library, so `biome.jsonc` has no restricted imports for `examples/` yet; a package that wraps one adds it. The first release needs manual steps: see [first-release.md](../first-release.md).
