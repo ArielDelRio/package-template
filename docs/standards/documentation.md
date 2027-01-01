@@ -1,4 +1,4 @@
-<!-- setup-ariel-skills v0.9.0 -->
+<!-- setup-ariel-skills v0.10.1 -->
 # Documentation
 
 ## Scope and authority
