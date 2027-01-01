@@ -2,11 +2,11 @@
 
 A repo for one reusable npm package, built from `ArielDelRio/package-template`. The package lives in `packages/example` until it is renamed (see `README.md`).
 
-## Packages standard
+## Releases
 
-Before changing the package, its dependencies, its exports or how it is built and released, read [docs/standards/packages.md](docs/standards/packages.md). It is versioned and consumed by other projects: flag breaking changes to its exports, and add a changeset (`pnpm changeset`) to every PR that affects consumers.
+The package is versioned and consumed by other projects: flag breaking changes to its exports, and add a changeset (`pnpm changeset`) to every PR that affects consumers.
 
-<!-- setup-ariel-skills:start v0.8.0 -->
+<!-- setup-ariel-skills:start v0.10.1 -->
 ## Language
 
 Write repository documentation, code comments, commit messages, and PR titles and descriptions in English. Preserve existing API identifiers and the intended language of user-facing content.
