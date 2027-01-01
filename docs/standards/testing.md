@@ -1,4 +1,4 @@
-<!-- setup-ariel-skills v0.10.1 -->
+<!-- setup-ariel-skills v0.10.2 -->
 <!-- aligned-with: mattpocock/skills skills/engineering/tdd 5bcbabacf49c8158152a05ce361e0b5b846dd888 -->
 # Testing
 

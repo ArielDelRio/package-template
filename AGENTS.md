@@ -6,7 +6,7 @@ A repo for one reusable npm package, built from `ArielDelRio/package-template`. 
 
 The package is versioned and consumed by other projects: flag breaking changes to its exports, and add a changeset (`pnpm changeset`) to every PR that affects consumers.
 
-<!-- setup-ariel-skills:start v0.10.1 -->
+<!-- setup-ariel-skills:start v0.10.2 -->
 ## Language
 
 Write repository documentation, code comments, commit messages, and PR titles and descriptions in English. Preserve existing API identifiers and the intended language of user-facing content.
